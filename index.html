@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coding in Color — Learner Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Palette: Deep Green, Solid Gold, White, Black */
+      --green-900:#0c3b2e;   /* deep green */
+      --green-800:#114d3b;
+      --green-700:#14614b;
+      --gold-500:#D4AF37;   /* solid gold */
+      --gold-600:#b89422;
+      --black:#000000;
+      --white:#ffffff;
+      --bg:#0c3b2e0a;       /* subtle tinted background */
+      --card:#ffffff;
+      --text:#0f172a;       /* slate-ish for readability */
+      --muted:#5b6b6c;
+      --ring:#D4AF3744;
+      --shadow:0 10px 30px rgba(0,0,0,.08),0 4px 8px rgba(0,0,0,.06);
+      --radius:18px;
+      --radius-lg:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif; color:var(--text);
+      background:linear-gradient(180deg,#0c3b2e08 0%, #0c3b2e03 60%, #0c3b2e00 100%), #fff;
+    }
+    /* UTIL */
+    .container{max-width:1200px;margin-inline:auto;padding:24px}
+    .btn{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:12px 18px;font-weight:700;letter-spacing:.2px;transition:.2s ease;display:inline-flex;align-items:center;gap:10px}
+    .btn-primary{color:#0a231b;background:var(--gold-500);box-shadow:0 6px 18px rgba(212,175,55,.35)}
+    .btn-primary:hover{transform:translateY(-2px);filter:saturate(1.05)}
+    .btn-ghost{color:var(--green-900);background:#0c3b2e10}
+    .btn-ghost:hover{background:#0c3b2e18}
+    .pill{padding:6px 10px;border-radius:999px;display:inline-flex;align-items:center;font-size:12px;font-weight:700}
+    .pill.gold{background:#d4af3718;color:#5a470f;border:1px solid #d4af372e}
+    .card{background:var(--card);border:1px solid #0c3b2e14;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .grid{display:grid;gap:24px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:960px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-bottom:1px solid #0c3b2e14}
+    .navwrap{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#0a231b;font-weight:800;background:conic-gradient(from 180deg at 50% 50%, #0c3b2e 0 25%, #0c3b2e 0 50%, #d4af37 0 75%, #0c3b2e 0 100%)}
+    .brand h1{font-size:18px;margin:0}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .navlinks a{color:#183b31;text-decoration:none;font-weight:600}
+    .hamb{display:none}
+    @media (max-width:840px){
+      .navlinks{display:none}
+      .hamb{display:inline-flex}
+    }
+
+    /* MOBILE MENU */
+    .mobile{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4)}
+    .sheet{position:absolute;right:12px;left:12px;top:12px;background:#fff;border-radius:16px;padding:18px}
+    .sheet a{display:block;padding:12px 0;color:#164132;text-decoration:none;font-weight:600;border-bottom:1px solid #0c3b2e14}
+
+    /* HERO */
+    .hero{padding:56px 0}
+    .hero > .container{display:grid;gap:32px;grid-template-columns:1.1fr 1fr;align-items:center}
+    @media (max-width:960px){.hero > .container{grid-template-columns:1fr}}
+    .kicker{font-weight:800;color:var(--green-900);letter-spacing:.3px}
+    .title{font-size:clamp(28px,4.2vw,46px);line-height:1.05;margin:10px 0 12px}
+    .subtitle{color:#3e4f4e;max-width:60ch}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .illustration{border-radius:var(--radius-lg);overflow:hidden;border:1px solid #0c3b2e22;box-shadow:var(--shadow)}
+    .illustration img{width:100%;height:auto;display:block}
+
+    /* FEATURES */
+    .section{padding:40px 0}
+    .section h2{font-size:clamp(22px,3vw,32px);margin:0 0 18px}
+    .features .item{display:flex;gap:14px;padding:18px;border-radius:16px;border:1px solid #0c3b2e14;background:#fff}
+    .icon{width:36px;height:36px;border-radius:10px;background:#0c3b2e0e;display:grid;place-items:center;border:1px solid #0c3b2e1f;color:var(--green-800)}
+
+    /* COURSES */
+    .course{display:flex;flex-direction:column}
+    .course img{width:100%;height:170px;object-fit:cover;border-top-left-radius:var(--radius);border-top-right-radius:var(--radius)}
+    .course .body{padding:16px}
+    .course .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#435a58}
+
+    /* EVENTS */
+    .event{padding:16px;border-radius:14px;border:1px solid #0c3b2e1a;background:#fff;display:flex;justify-content:space-between;align-items:center}
+
+    /* COMMUNITY */
+    .community textarea{width:100%;min-height:120px;padding:14px;border-radius:14px;border:1px solid #0c3b2e22;outline:none}
+    .feed{padding:16px;border:1px dashed #0c3b2e33;border-radius:14px;color:#49615d;background:#0c3b2e05}
+
+    /* DASHBOARD */
+    .dashboard .stats{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media (max-width:1080px){.dashboard .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:640px){.dashboard .stats{grid-template-columns:1fr}}
+    .stat{padding:16px;border-radius:14px;border:1px solid #0c3b2e14;display:flex;align-items:center;gap:12px}
+    .stat strong{font-size:28px}
+
+    /* AUTH DIALOG */
+    .dialog{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px}
+    .dialog .panel{width:min(520px,92vw);background:#fff;border-radius:18px;padding:22px;border:1px solid #0c3b2e22;box-shadow:var(--shadow)}
+    .tabs{display:flex;background:#0c3b2e0e;border:1px solid #0c3b2e1f;border-radius:999px;padding:4px;width:max-content;margin-bottom:12px}
+    .tabs button{border:0;background:transparent;padding:10px 14px;border-radius:999px;font-weight:700;color:#275a4a}
+    .tabs button.active{background:#fff;border:1px solid #0c3b2e22;box-shadow:var(--shadow)}
+    .field{display:grid;gap:6px;margin:12px 0}
+    .field input{padding:12px;border-radius:12px;border:1px solid #0c3b2e22;outline:2px solid transparent}
+    .field input:focus{outline:2px solid var(--ring)}
+
+    /* CTA BAND */
+    .cta{background:linear-gradient(135deg,var(--green-900),#0c3b2e 60%);color:#e9f7f2;border-top:1px solid #0c3b2e}
+    .cta .container{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+
+    /* FOOTER */
+    footer{padding:28px 0;color:#4d625f;border-top:1px solid #0c3b2e14}
+
+    /* HIDE/SHOW UTILS */
+    .hidden{display:none !important}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container navwrap">
+      <div class="brand">
+        <div class="logo" aria-hidden>CiC</div>
+        <h1>Coding in Color</h1>
+      </div>
+      <div class="navlinks" id="navlinks">
+        <a href="#features">Features</a>
+        <a href="#courses">Courses</a>
+        <a href="#events">Calendar</a>
+        <a href="#community">Community</a>
+        <button class="btn btn-primary" id="loginBtn">Login</button>
+      </div>
+      <button class="btn-ghost btn hamb" id="openMobile" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- MOBILE SHEET -->
+  <div class="mobile" id="mobile">
+    <div class="sheet">
+      <div class="brand" style="margin-bottom:8px"><div class="logo">CiC</div><strong>Coding in Color</strong></div>
+      <a href="#features" onclick="closeMobile()">Features</a>
+      <a href="#courses" onclick="closeMobile()">Courses</a>
+      <a href="#events" onclick="closeMobile()">Calendar</a>
+      <a href="#community" onclick="closeMobile()">Community</a>
+      <div style="padding-top:10px">
+        <button class="btn btn-primary" onclick="openAuth();closeMobile()">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div>
+        <div class="kicker pill gold">Learn to Code with Creativity</div>
+        <h2 class="title">A vibrant learner portal in deep green & gold.</h2>
+        <p class="subtitle">Master coding through interactive courses, track progress with a built‑in dashboard, and connect with a supportive community — all in a responsive, polished UI inspired by premium ed‑tech sites.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="openAuth()">Start Learning</button>
+          <a class="btn btn-ghost" href="#features">Explore Features</a>
+        </div>
+      </div>
+      <div class="illustration card">
+        <img alt="Students learning together" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1600&auto=format&fit=crop" />
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <h2>Why Choose <span style="color:var(--green-900)">Coding in Color</span>?</h2>
+      <div class="grid grid-4 grid-3">
+        <div class="item card">
+          <div class="icon">📚</div>
+          <div>
+            <strong>Interactive Courses</strong>
+            <p class="muted">Hands‑on projects & concise videos.</p>
+          </div>
+        </div>
+        <div class="item card">
+          <div class="icon">🏅</div>
+          <div>
+            <strong>Track Progress</strong>
+            <p class="muted">Celebrate milestones with clear stats.</p>
+          </div>
+        </div>
+        <div class="item card">
+          <div class="icon">🗓️</div>
+          <div>
+            <strong>Scheduled Learning</strong>
+            <p class="muted">Events & deadlines keep you on pace.</p>
+          </div>
+        </div>
+        <div class="item card">
+          <div class="icon">🤝</div>
+          <div>
+            <strong>Community Support</strong>
+            <p class="muted">Share wins, ask questions, grow together.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="section" id="courses">
+    <div class="container">
+      <h2>Explore Courses</h2>
+      <div class="grid grid-3">
+        <article class="course card">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop" alt="HTML & CSS" />
+          <div class="body">
+            <h3>HTML & CSS Basics</h3>
+            <p>Build beautiful web pages from zero to launch.</p>
+            <div class="meta"><span>12 lessons</span><button class="btn btn-primary" onclick="openAuth()">Enroll</button></div>
+          </div>
+        </article>
+        <article class="course card">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop" alt="JavaScript" />
+          <div class="body">
+            <h3>JavaScript for Beginners</h3>
+            <p>Interactive programming with real projects.</p>
+            <div class="meta"><span>15 lessons</span><button class="btn btn-primary" onclick="openAuth()">Enroll</button></div>
+          </div>
+        </article>
+        <article class="course card">
+          <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop" alt="Python" />
+          <div class="body">
+            <h3>Python Programming</h3>
+            <p>From syntax to small apps, learn Python fast.</p>
+            <div class="meta"><span>18 lessons</span><button class="btn btn-primary" onclick="openAuth()">Enroll</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="section" id="events">
+    <div class="container">
+      <h2>Calendar & Events</h2>
+      <div class="grid grid-2">
+        <div class="event card">
+          <div>
+            <strong>Introduction to Coding Workshop</strong><br>
+            <small>10/21/2025 • 10:00</small>
+          </div>
+          <span class="pill gold">Workshop</span>
+        </div>
+        <div class="event card">
+          <div>
+            <strong>Project Showcase</strong><br>
+            <small>10/25/2025 • 10:00</small>
+          </div>
+          <span class="pill gold">Event</span>
+        </div>
+        <div class="event card">
+          <div>
+            <strong>Coding Challenge Competition</strong><br>
+            <small>11/01/2025 • 10:00</small>
+          </div>
+          <span class="pill gold">Competition</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="section community" id="community">
+    <div class="container">
+      <h2>Community Board</h2>
+      <div class="card" style="padding:16px">
+        <textarea id="postBox" placeholder="What are you learning today? Share wins, ask questions, or motivate others!"></textarea>
+        <div style="margin-top:10px;display:flex;gap:10px"><button class="btn btn-primary" onclick="addPost()">Post Message</button><span class="muted" style="color:#51706b">(local demo)</span></div>
+      </div>
+      <div class="feed" id="feed" style="margin-top:16px">No messages yet. Be the first to post!</div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta">
+    <div class="container">
+      <h3 style="margin:0;font-size:clamp(18px,2.5vw,28px)">Ready to start your coding journey?</h3>
+      <button class="btn btn-primary" onclick="openAuth()">Create Free Account</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div class="brand"><div class="logo">CiC</div><strong>Coding in Color</strong></div>
+      <small>© <span id="year"></span> Coding in Color. Built with deep green, gold, white & black.</small>
+    </div>
+  </footer>
+
+  <!-- DASHBOARD (AUTH-ONLY) -->
+  <section id="dashboard" class="section hidden dashboard" aria-hidden="true">
+    <div class="container">
+      <h2>Welcome back, <span id="studentName">Student</span>!</h2>
+      <div class="stats">
+        <div class="card stat"><div class="icon">📘</div><div><small>Enrolled Courses</small><div><strong id="statCourses">0</strong></div></div></div>
+        <div class="card stat"><div class="icon">🎯</div><div><small>Avg. Progress</small><div><strong id="statProgress">0%</strong></div></div></div>
+        <div class="card stat"><div class="icon">🗓️</div><div><small>Upcoming Events</small><div><strong id="statEvents">3</strong></div></div></div>
+        <div class="card stat"><div class="icon">👥</div><div><small>Community</small><div><strong>Active</strong></div></div></div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:18px">
+        <div class="card" style="padding:16px">
+          <h3 style="margin-top:0">My Courses</h3>
+          <div id="myCourses" class="muted">No courses enrolled yet.</div>
+          <div style="margin-top:12px"><button class="btn btn-primary" onclick="enrollDemo()">Browse Courses</button></div>
+        </div>
+        <div class="card" style="padding:16px">
+          <h3 style="margin-top:0">Upcoming Events</h3>
+          <ul id="upcoming" style="margin:0;padding-left:18px">
+            <li>Introduction to Coding Workshop — 10/21</li>
+            <li>Project Showcase — 10/25</li>
+            <li>Coding Challenge Competition — 11/01</li>
+          </ul>
+          <div style="margin-top:12px"><button class="btn btn-ghost" onclick="scrollToId('events')">View Full Calendar</button></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px;margin-top:18px">
+        <h3 style="margin:0 0 8px">Announcements</h3>
+        <ul style="margin:0;padding-left:18px">
+          <li>Welcome to Coding in Color! Explore courses and meet peers.</li>
+          <li>New course available: Game Development with Scratch.</li>
+        </ul>
+        <div style="margin-top:12px"><button class="btn btn-ghost" onclick="logout()">Logout</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH MODAL -->
+  <div class="dialog" id="auth">
+    <div class="panel">
+      <div class="tabs"><button id="tabLogin" class="active">Login</button><button id="tabSignup">Sign Up</button></div>
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <div class="field"><label>Email</label><input id="email" type="email" required placeholder="student@example.com" /></div>
+        <div class="field"><label>Password</label><input id="password" type="password" minlength="4" required placeholder="••••" /></div>
+        <button class="btn btn-primary" style="width:100%">Login</button>
+      </form>
+      <form id="signupForm" class="hidden" onsubmit="doSignup(event)">
+        <div class="field"><label>Name</label><input id="name" type="text" placeholder="Your name" required /></div>
+        <div class="field"><label>Email</label><input id="email2" type="email" required /></div>
+        <div class="field"><label>Password</label><input id="password2" type="password" minlength="4" required /></div>
+        <button class="btn btn-primary" style="width:100%">Create Account</button>
+      </form>
+      <div style="text-align:center;margin-top:10px"><button class="btn-ghost btn" onclick="closeAuth()">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    // Year stamp
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const mobile = document.getElementById('mobile');
+    document.getElementById('openMobile').addEventListener('click',()=> mobile.style.display='block');
+    function closeMobile(){mobile.style.display='none'}
+    window.closeMobile=closeMobile;
+
+    // Auth dialog controls
+    const auth = document.getElementById('auth');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabSignup = document.getElementById('tabSignup');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    function openAuth(){auth.style.display='flex'}
+    function closeAuth(){auth.style.display='none'}
+    window.openAuth=openAuth;window.closeAuth=closeAuth;
+
+    tabLogin.addEventListener('click',()=>{tabLogin.classList.add('active');tabSignup.classList.remove('active');loginForm.classList.remove('hidden');signupForm.classList.add('hidden')});
+    tabSignup.addEventListener('click',()=>{tabSignup.classList.add('active');tabLogin.classList.remove('active');signupForm.classList.remove('hidden');loginForm.classList.add('hidden')});
+
+    // Simple session persistence (localStorage)
+    const LS_KEY = 'cic_session_v1';
+    function setSession(obj){localStorage.setItem(LS_KEY,JSON.stringify(obj))}
+    function getSession(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch{return null}}
+    function clearSession(){localStorage.removeItem(LS_KEY)}
+
+    // Fake auth handlers
+    function doLogin(e){e.preventDefault();
+      const email=document.getElementById('email').value.trim();
+      const name=email.split('@')[0]||'Student';
+      setSession({name,email,enrolled:0,progress:0});
+      closeAuth(); enterDashboard();
+    }
+    function doSignup(e){e.preventDefault();
+      const name=document.getElementById('name').value.trim()||'Student';
+      const email=document.getElementById('email2').value.trim();
+      setSession({name,email,enrolled:0,progress:0});
+      closeAuth(); enterDashboard();
+    }
+
+    function logout(){clearSession();document.getElementById('dashboard').classList.add('hidden');document.getElementById('dashboard').setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'smooth'})}
+
+    function enterDashboard(){const s=getSession(); if(!s) return; 
+      document.getElementById('studentName').textContent=s.name||'Student';
+      document.getElementById('statCourses').textContent=s.enrolled||0;
+      document.getElementById('statProgress').textContent=(s.progress||0)+"%";
+      document.getElementById('dashboard').classList.remove('hidden');
+      document.getElementById('dashboard').setAttribute('aria-hidden','false');
+      window.scrollTo({top:document.getElementById('dashboard').offsetTop,behavior:'smooth'});
+    }
+
+    // Demo: enroll from dashboard
+    function enrollDemo(){const s=getSession(); if(!s) return;
+      s.enrolled = (s.enrolled||0)+1; s.progress = Math.min(100,(s.progress||0)+10);
+      setSession(s);
+      document.getElementById('myCourses').textContent = 'HTML & CSS Basics';
+      enterDashboard();
+    }
+
+    // Community board demo
+    const feed = document.getElementById('feed');
+    function addPost(){const box=document.getElementById('postBox'); const msg=box.value.trim(); if(!msg) return;
+      const time = new Date().toLocaleString();
+      const item = document.createElement('div');
+      item.style.padding='10px 0';
+      item.innerHTML = `<strong>${(getSession()?.name||'Anon')}</strong> <small style="color:#607a75">• ${time}</small><br>${msg}`;
+      if(feed.textContent.includes('No messages')) feed.innerHTML='';
+      feed.prepend(item); box.value='';
+    }
+
+    // helpers
+    function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+
+    // Expose for inline handlers
+    window.addPost=addPost; window.enrollDemo=enrollDemo; window.logout=logout; window.scrollToId=scrollToId;
+
+    // Login button in nav
+    document.getElementById('loginBtn').addEventListener('click',openAuth);
+
+    // Auto-enter dashboard if session exists
+    if(getSession()) enterDashboard();
+  </script>
+</body>
+</html>
